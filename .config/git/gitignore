@@ -3,3 +3,9 @@
 .python-version
 GEMINI.md
 .opencode/*
+.claude/*
+CLAUDE.md
+AGENTS.md
+.serena/*
+.rtk/*
+graphify-out/*

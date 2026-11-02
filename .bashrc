@@ -58,6 +58,10 @@ if [[ "$OSTYPE" == "darwin"* ]]; then
 		export PATH
 	fi
 
+	# obsidian vault
+	[ -d "$HOME/Nextcloud/Obsidian/Obsidian" ] && OBSIDIAN_VAULT="$HOME/Nextcloud/Obsidian/Obsidian"
+	export OBSIDIAN_VAULT
+
 elif [[ "$OSTYPE" == "linux-gnu"* ]]; then
 	# Linux settins
 
@@ -98,6 +102,8 @@ fi
 
 # java
 #[[ $(which java) ]] && export JAVA_HOME=$(/usr/libexec/java_home)
+export SDKMAN_DIR="$HOME/.sdkman"
+[[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
 
 # PATH Ensure user-installed binaries take precedence
 PATH="$HOME/.local/bin:$PATH"
@@ -143,6 +149,32 @@ fi
 #torsocks
 [ -f "$HOME"/.torsocks.conf ] && TORSOCKS_CONF_FILE="$HOME"/.torsocks.conf
 export TORSOCKS_CONF_FILE
+
+# load keys
+[ -f "$HOME"/.config/keys.env ] && source "$HOME"/.config/keys.env
+
+# >>> headroom persistent env >>>
+export HEADROOM_PORT="8787"
+export HEADROOM_HOST="127.0.0.1"
+export HEADROOM_MODE="cache"
+export HEADROOM_BACKEND="anthropic"
+export HEADROOM_TELEMETRY="off"
+# <<< headroom persistent env <<<
+
+source '/Users/gonzo/.bash_completions/ibcontroller.sh'
+
+# Added by Antigravity
+export PATH="/Users/gonzo/.antigravity/antigravity/bin:$PATH"
+
+# Added by Antigravity IDE
+export PATH="/Users/gonzo/.antigravity-ide/antigravity-ide/bin:$PATH"
+
+# Hermes Agent command
+case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) export PATH="$HOME/.local/bin:$PATH" ;; esac
+
+#THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
+export SDKMAN_DIR="$HOME/.sdkman"
+[[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
 
 # sexy bash prompt
 # https://github.com/twolfson/sexy-bash-prompt
