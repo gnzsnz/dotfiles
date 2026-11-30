@@ -46,3 +46,7 @@ if command -v ruff &> /dev/null; then
    fi
 fi
 # end ruff
+
+# ibcontroller completion
+# shellcheck source=/dev/null
+[ -f "$HOME/.bash_completions/ibcontroller.sh" ] && source "$HOME/.bash_completions/ibcontroller.sh"
