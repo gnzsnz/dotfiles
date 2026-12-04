@@ -62,6 +62,9 @@ if [[ "$OSTYPE" == "darwin"* ]]; then
 	[ -d "$HOME/Nextcloud/Obsidian/Obsidian" ] && OBSIDIAN_VAULT="$HOME/Nextcloud/Obsidian/Obsidian"
 	export OBSIDIAN_VAULT
 
+	# spicetify
+	export PATH=$PATH:/Users/gonzo/.spicetify
+
 elif [[ "$OSTYPE" == "linux-gnu"* ]]; then
 	# Linux settins
 
@@ -99,11 +102,6 @@ if [ "$(which gpgconf)" ] && [ -S "$(gpgconf --list-dirs agent-ssh-socket)" ]; t
 	export SSH_AUTH_SOCK
 fi
 # end gpg
-
-# java
-#[[ $(which java) ]] && export JAVA_HOME=$(/usr/libexec/java_home)
-export SDKMAN_DIR="$HOME/.sdkman"
-[[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
 
 # PATH Ensure user-installed binaries take precedence
 PATH="$HOME/.local/bin:$PATH"
@@ -161,8 +159,6 @@ export HEADROOM_BACKEND="anthropic"
 export HEADROOM_TELEMETRY="off"
 # <<< headroom persistent env <<<
 
-source '/Users/gonzo/.bash_completions/ibcontroller.sh'
-
 # Added by Antigravity
 export PATH="/Users/gonzo/.antigravity/antigravity/bin:$PATH"
 
@@ -175,6 +171,9 @@ case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) export PATH="$HOME/.local/bin:$P
 #THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
 export SDKMAN_DIR="$HOME/.sdkman"
 [[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
+
+# source keys
+  [[ -f "$HOME/.config/keys.env" ]] && source "$HOME/.config/keys.env"
 
 # sexy bash prompt
 # https://github.com/twolfson/sexy-bash-prompt
